@@ -8,29 +8,34 @@ import yfinance as yf
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
-# High-Volume NSE Equity ETFs mapped to their Sector (No Gold/Silver)
+# All 27 Equity ETFs from NSE MW-ETF-04-Dec-2026 with Volume >= 10,00,000 (excluding Gold/Silver/Debt)
 ETF_SECTOR_MAP: Dict[str, str] = {
-    "NIFTYBEES": "Large Cap",
-    "JUNIORBEES": "Next 50",
-    "MID150BEES": "Midcap",
-    "HDFCSML250": "Smallcap",
-    "MOM100": "Midcap 100",
-    "BANKBEES": "Banking",
     "PVTBANIETF": "Private Bank",
+    "PVTBANKADD": "Private Bank",
+    "PVTBANK": "Private Bank",
+    "BANK10ADD": "Banking",
+    "BANKBEES": "Banking",
+    "PSUBANK": "PSU Bank",
     "PSUBNKBEES": "PSU Bank",
-    "MOCAPITAL": "Capital Markets",
+    "PSUBANKADD": "PSU Bank",
+    "ITBEES": "IT",
+    "NIFTYBEES": "Nifty 50",
+    "GROWWNIFTY": "Nifty 50",
+    "NIFTYCASE": "Nifty 50",
+    "LOWVOL1": "Nifty 100 Low Vol",
+    "MIDCAPETF": "Midcap 150",
+    "MID150CASE": "Midcap 150",
+    "HDFCSML250": "Smallcap 250",
+    "SML100CASE": "Smallcap 100",
+    "METALIETF": "Metals",
+    "METAL": "Metals",
+    "PHARMABEES": "Pharma",
+    "GROWWPOWER": "Power",
+    "FMCGIETF": "FMCG",
+    "INSUREIETF": "Insurance",
     "SBIDEFETF": "Defence",
     "MODEFENCE": "Defence",
-    "ITBEES": "IT",
-    "METALIETF": "Metals",
-    "GROWWPOWER": "Power",
-    "OILIETF": "Oil & Gas",
-    "CPSEETF": "PSU / CPSE",
-    "AUTOBEES": "Auto",
-    "PHARMABEES": "Pharma",
-    "HEALTHIETF": "Healthcare",
-    "FMCGIETF": "FMCG",
-    "CONSUMBEES": "Consumption",
+    "MOCAPITAL": "Capital Markets",
     "MOREALTY": "Realty",
 }
 DEFAULT_ETF_UNIVERSE = list(ETF_SECTOR_MAP.keys())
@@ -43,7 +48,7 @@ st.set_page_config(
 
 st.title("📈 ₹500 Multi-Sector ETF Dip Scanner")
 st.caption(
-    "Zero-Token NSE High-Volume Sectoral ETF Screener (1.0%–1.5% Dip • 10L+ Volume • 2–3 Distinct Sectors)"
+    "27 High-Volume NSE Equity ETFs (10L+ Vol • Excl. Gold/Silver • 1.0%–1.5% Dip • 2–3 Distinct Sectors)"
 )
 
 
@@ -179,7 +184,7 @@ def live_scanner_panel() -> None:
         return
 
     if manual_refresh or auto_refresh or "snapshots" not in st.session_state:
-        with st.spinner("NSE हाई-वॉल्यूम सेक्टरल ETFs अपडेट हो रहे हैं..."):
+        with st.spinner("27 हाई-वॉल्यूम NSE Equity ETFs अपडेट हो रहे हैं..."):
             st.session_state["snapshots"] = fetch_etf_snapshots(selected_etfs)
             st.session_state["last_updated"] = datetime.now(IST).strftime("%d %b %Y, %I:%M:%S %p IST")
 
@@ -263,5 +268,4 @@ def live_scanner_panel() -> None:
     st.dataframe(styled_df, use_container_width=True, hide_index=True)
 
 
-live_scanner_panel()
-
+live_scanner_panel() 
